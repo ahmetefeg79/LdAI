@@ -9,7 +9,8 @@ if (NOT DEFINED ENV{GEODE_SDK})
 endif()
 
 include(FetchContent)
-FetchContent_Declare(geode-sdk SOURCE_DIR $ENV{GEODE_SDK})
+file(TO_CMAKE_PATH "$ENV{GEODE_SDK}" GEODE_SDK_PATH)
+FetchContent_Declare(geode-sdk SOURCE_DIR "${GEODE_SDK_PATH}")
 FetchContent_MakeAvailable(geode-sdk)
 
 setup_geode_mod(${PROJECT_NAME})
