@@ -1,0 +1,19 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "version": "v1.0.0",
+    "id": "com.ldai.levelmemory",
+    "name": "ldAI",
+    "developer": "ldAI",
+    "description": "ldAI: level objelerini hafizaya kaydeder ve menu uzerinden level uretir.",
+    "repository": "https://github.com/YOUR_GITHUB/ldai-mod",
+    "resources": {
+        "sprites": [
+            "resources/icon.png"
+        ]
+    },
+    "dependencies": []
+}
