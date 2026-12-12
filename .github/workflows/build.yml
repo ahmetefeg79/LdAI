@@ -11,6 +11,8 @@ jobs:
     runs-on: ${{ matrix.config.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: geode-sdk/build-geode-mod@main
         with:
           path: ./ldai-mod
