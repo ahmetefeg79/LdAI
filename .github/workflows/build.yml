@@ -5,16 +5,17 @@ jobs:
     strategy:
       matrix:
         config:
-          - { os: windows-latest, name: win }
-          - { os: ubuntu-latest, name: android, target: android32 }
-          - { os: ubuntu-latest, name: android64, target: android64 }
+          - { os: windows-latest, name: win, target: Win64 }
+          - { os: ubuntu-latest, name: android32, target: Android32 }
+          - { os: ubuntu-latest, name: android64, target: Android64 }
     runs-on: ${{ matrix.config.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: geode-sdk/build-geode-mod@main
         with:
+          path: ./ldai-mod
           target: ${{ matrix.config.target }}
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.config.name }}-build
-          path: build/*.geode
+          path: output/*.geode
