@@ -19,7 +19,8 @@ struct RecordedObject {
 class MemoryStore {
 public:
     static std::filesystem::path dir() {
-        auto p = Mod::get()->getSaveDir() / "ldai-memory";
+        std::filesystem::path p(Mod::get()->getSaveDir().string());
+        p /= "ldai-memory";
         std::filesystem::create_directories(p);
         return p;
     }

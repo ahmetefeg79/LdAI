@@ -11,16 +11,14 @@ using namespace geode::prelude;
 // burada 0 birakildi, gerekirse GameObject.hpp'deki guncel alana gore
 // (m_baseColor / getBaseColor() gibi) doldurulmali.
 class $modify(LDAIPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
 
         if (!dontCreateObjects && m_objects) {
             std::vector<RecordedObject> recorded;
             recorded.reserve(m_objects->count());
 
-            CCObject* obj;
-            CCARRAY_FOREACH(m_objects, obj) {
-                auto* go = static_cast<GameObject*>(obj);
+            for (auto* go : CCArrayExt<GameObject*>(m_objects)) {
                 if (!go) continue;
                 RecordedObject r{};
                 r.id = go->m_objectID;
