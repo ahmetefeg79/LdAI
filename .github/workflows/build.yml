@@ -10,9 +10,12 @@ jobs:
           - { os: ubuntu-latest, name: android64, target: Android64 }
     runs-on: ${{ matrix.config.os }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
+      - name: Download source archive
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/archive/refs/heads/$GITHUB_REF_NAME.tar.gz" \
+            | tar -xz --strip-components=1
       - uses: geode-sdk/build-geode-mod@main
         with:
           path: ./ldai-mod
