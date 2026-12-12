@@ -9,7 +9,7 @@
     "name": "ldAI",
     "developer": "ldAI",
     "description": "ldAI: level objelerini hafizaya kaydeder ve menu uzerinden level uretir.",
-    "repository": "https://github.com/YOUR_GITHUB/ldai-mod",
+    "repository": "https://github.com/ahmetefeg79/LdAI.git",
     "resources": {
         "sprites": [
             "resources/icon.png"
